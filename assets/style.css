@@ -49,3 +49,7 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--l
 .foot{padding:16px 22px 110px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--line)}
 .home h1{font-size:30px;margin-top:6px}
 .home .body{padding-bottom:10px}
+.hero.photo{aspect-ratio:auto}
+.hero.photo img{height:auto;max-height:62vh;object-fit:contain}
+.hero.photo.light:after{display:none}
+.hero.photo.light{border-bottom:1px solid var(--line)}
