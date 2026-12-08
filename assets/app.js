@@ -36,19 +36,47 @@
     set('l_'+EX,'1');paintLike();likeBtn.classList.remove('pop');void likeBtn.offsetWidth;likeBtn.classList.add('pop');
     send('like');toast('Thanks for the like!');
   });
-  var sheet=$('#sheet'), ta=$('#msg'), cnt=$('#cnt'), sendBtn=$('#send'), form=$('#form'), thanks=$('#thanks');
-  function chips(){return Array.prototype.map.call(document.querySelectorAll('.chip.on'),function(c){return c.getAttribute('data-v')})}
+  var sheet=$('#sheet'), panel=sheet.querySelector('.panel'), ta=$('#msg'), cnt=$('#cnt'), sendBtn=$('#send');
+  var views={form:$('#form'),thanks:$('#thanks'),lead:$('#lead'),leadok:$('#leadok')}, opener=null;
+  function show(v,focusSel){for(var k in views) views[k].style.display=(k===v?'':'none');
+    var f=focusSel?$(focusSel):null; setTimeout(function(){(f||panel).focus()},30)}
+  function chipEls(){return Array.prototype.slice.call(document.querySelectorAll('.chip'))}
+  function chips(){return chipEls().filter(function(c){return c.classList.contains('on')}).map(function(c){return c.getAttribute('data-v')})}
   function check(){cnt.textContent=ta.value.length+' / 500';sendBtn.disabled=!(ta.value.trim()||chips().length)}
-  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on');check()})});
+  chipEls().forEach(function(c){c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on);check()})});
   ta.addEventListener('input',check);
-  $('#fb').addEventListener('click',function(){form.style.display='';thanks.style.display='none';sheet.classList.add('open');check()});
-  $('#cancel').addEventListener('click',function(){sheet.classList.remove('open')});
-  $('#done').addEventListener('click',function(){sheet.classList.remove('open')});
-  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.classList.remove('open')});
+  function open(v,focusSel){opener=document.activeElement;sheet.classList.add('open');document.body.style.overflow='hidden';show(v,focusSel)}
+  function close(){sheet.classList.remove('open');document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
+  $('#fb').addEventListener('click',function(){open('form','.chip');check()});
+  $('#talk').addEventListener('click',function(){open('lead','#ln')});
+  ['#cancel','#done','#leaddone','#lcancel'].forEach(function(id){$(id).addEventListener('click',close)});
+  $('#tolead').addEventListener('click',function(){show('lead','#ln')});
+  sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
+  document.addEventListener('keydown',function(e){
+    if(!sheet.classList.contains('open')) return;
+    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(e.key==='Tab'){ // keep focus inside the dialog
+      var f=Array.prototype.filter.call(panel.querySelectorAll('button,textarea,input,[tabindex]'),function(el){return !el.disabled&&el.offsetParent!==null&&el.tabIndex>=0});
+      if(!f.length) return; var first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+  });
   sendBtn.addEventListener('click',function(){
     send('feedback',{tags:chips().join(', '),message:ta.value.trim().slice(0,500)});
-    ta.value='';document.querySelectorAll('.chip.on').forEach(function(c){c.classList.remove('on')});
-    form.style.display='none';thanks.style.display='';
+    ta.value='';chipEls().forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
+    show('thanks','#thx');
+  });
+  $('#lead').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('#ln').value.trim(), c=$('#lc').value.trim(), m=$('#le').value.trim(), err=$('#lerr');
+    if(!n||!c){err.textContent='Please enter your name and company.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){err.textContent='Please enter a valid work email.';$('#le').focus();return}
+    err.textContent='';
+    // A lead is not tied to the anonymous device id, so it can't be linked to likes or feedback.
+    var ev={exhibit:EX,type:'lead',did:'lead-'+Math.random().toString(36).slice(2),ts:new Date().toISOString(),name:n,company:c,email:m};
+    var q=queue();q.push(ev);set('q',JSON.stringify(q));flush();
+    $('#lead').reset(); show('leadok','#leadokt');
   });
 })();
 (function(){

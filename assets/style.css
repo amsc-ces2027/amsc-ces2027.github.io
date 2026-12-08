@@ -94,3 +94,23 @@ textarea{background:rgba(0,0,0,.5)}
 .foot{border-top-color:var(--line);background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .maturity{border-top-color:var(--line)}
 .home .hero{margin:0 12px}
+.mdef{margin:8px 2px 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fl{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}
+.fl input{display:block;width:100%;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--text);font:inherit;font-size:16px;padding:12px}
+.err{color:#ff8fa3;font-size:14px;min-height:1em;margin:0 0 8px}
+.item.talk{display:block;text-align:left;font:inherit;font-size:16px;cursor:pointer;width:100%}
+.item small{font-size:14px}
+.panel{max-height:92vh;overflow:auto}
+.panel:focus,h2:focus{outline:none}
+.btn:focus-visible,.chip:focus-visible,.item:focus-visible,.nav:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pager a{font-size:14px}
+.foot{font-size:13px}
+@media (max-width:359px){
+ .top{font-size:10px;padding:12px 14px}
+ .body,.more,.pager,.foot{padding-left:16px;padding-right:16px}
+ h1{font-size:25px}
+ .st{white-space:normal;font-size:10.5px}
+ .actions{padding-left:12px;padding-right:12px;gap:8px}
+ .btn{font-size:15px;padding:14px 6px}
+}
