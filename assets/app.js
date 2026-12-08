@@ -32,7 +32,10 @@
   function paintLike(){var on=!!get('l_'+EX);likeBtn.classList.toggle('on',on);likeTxt.textContent=on?'Liked':'Like';likeBtn.setAttribute('aria-pressed',on)}
   paintLike();
   likeBtn.addEventListener('click',function(){
-    if(get('l_'+EX)){toast('You already liked this ♥');return}
+    if(get('l_'+EX)){ // tap again to un-like; the dashboard counts each phone's latest choice
+      try{localStorage.removeItem(KEY+'l_'+EX)}catch(e){}
+      paintLike(); send('unlike'); toast('Like removed'); return;
+    }
     set('l_'+EX,'1');paintLike();likeBtn.classList.remove('pop');void likeBtn.offsetWidth;likeBtn.classList.add('pop');
     send('like');toast('Thanks for the like!');
   });
