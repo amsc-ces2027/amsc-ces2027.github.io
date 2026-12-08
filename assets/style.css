@@ -114,3 +114,5 @@ textarea{background:rgba(0,0,0,.5)}
  .actions{padding-left:12px;padding-right:12px;gap:8px}
  .btn{font-size:15px;padding:14px 6px}
 }
+.btn.primary{color:#fff;text-shadow:0 1px 2px rgba(0,20,60,.45)}
+.btn.primary[disabled]{background:rgba(255,255,255,.06);border-color:var(--line);color:#7f90ab;text-shadow:none;opacity:1;cursor:not-allowed}
