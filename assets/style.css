@@ -59,3 +59,14 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--l
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 2px;border:1px solid var(--line);border-radius:999px;font-size:11px;white-space:nowrap;letter-spacing:-.01em;font-weight:500;color:var(--muted);line-height:1.15}
 .st.on{background:#35d39a;border-color:#35d39a;color:#03241a;font-weight:700;box-shadow:0 0 0 3px rgba(53,211,154,.18)}
 .st small{font-size:10px;font-weight:600;opacity:.8}
+.nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(7,17,31,.6);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nav.prev{left:10px}.nav.next{right:10px}
+.nav:active{transform:translateY(-50%) scale(.92)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 22px 6px}
+.pager a{font-size:13px;color:var(--muted);text-decoration:none;padding:10px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a:last-child{text-align:right}
+.wrap{transition:transform .22s ease,opacity .22s ease}
+.wrap.out-l{transform:translateX(-40px);opacity:0}.wrap.out-r{transform:translateX(40px);opacity:0}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;color:#fff;background:rgba(7,17,31,.6);padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+.hint.show{opacity:1}

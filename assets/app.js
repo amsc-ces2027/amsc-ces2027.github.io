@@ -51,3 +51,23 @@
     form.style.display='none';thanks.style.display='';
   });
 })();
+(function(){
+  var b=document.body, prev=b.getAttribute('data-prev'), next=b.getAttribute('data-next'); if(!prev||!next) return;
+  var wrap=document.querySelector('.wrap');
+  function inUI(t,sel){return !!(t&&t.closest&&t.closest(sel))}
+  function go(url,dir){ if(document.querySelector('.sheet.open')) return; wrap.classList.add(dir>0?'out-l':'out-r'); setTimeout(function(){location.href=url},180); }
+  var sx=0, sy=0, st=0, tracking=false;
+  document.addEventListener('touchstart',function(e){ if(e.touches.length!==1||inUI(e.target,'.sheet,textarea,input')){tracking=false;return}
+    tracking=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); },{passive:true});
+  document.addEventListener('touchend',function(e){ if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    // horizontal swipe only: long enough, clearly more sideways than vertical, reasonably quick
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*2 && Date.now()-st<700){ go(dx<0?next:prev, dx<0?1:-1); }
+  },{passive:true});
+  document.addEventListener('keydown',function(e){ if(inUI(e.target,'textarea,input')) return;
+    if(e.key==='ArrowRight') go(next,1); if(e.key==='ArrowLeft') go(prev,-1); });
+  window.addEventListener('pageshow',function(){ wrap.classList.remove('out-l','out-r'); });
+  try{ if(!localStorage.getItem('ces27_hint')){ localStorage.setItem('ces27_hint','1');
+    var h=document.createElement('div'); h.className='hint'; h.textContent='Swipe ← → for more exhibits';
+    var hero=document.querySelector('.hero'); hero.appendChild(h); setTimeout(function(){h.classList.add('show')},600); setTimeout(function(){h.classList.remove('show')},3600); } }catch(e){}
+})();
