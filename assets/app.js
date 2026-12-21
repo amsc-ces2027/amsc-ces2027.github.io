@@ -54,6 +54,18 @@
   $('#talk').addEventListener('click',function(){open('lead','#ln')});
   ['#cancel','#done','#leaddone','#lcancel'].forEach(function(id){$(id).addEventListener('click',close)});
   $('#tolead').addEventListener('click',function(){show('lead','#ln')});
+  // Share: native share sheet where available, else copy the clean page URL
+  var shareBtn=$('#share');
+  if(shareBtn) shareBtn.addEventListener('click',function(){
+    var url=location.origin+location.pathname, title=document.title;
+    function copied(){toast('Link copied')}
+    function fallback(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(copied,legacy)} else legacy();
+    }
+    function legacy(){var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){} document.body.removeChild(t); ok?copied():toast(url)}
+    if(navigator.share){navigator.share({title:title,url:url}).catch(function(e){if(!e||e.name!=='AbortError')fallback()})} else fallback();
+  });
   sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
   document.addEventListener('keydown',function(e){
     if(!sheet.classList.contains('open')) return;
@@ -101,4 +113,27 @@
   try{ if(!localStorage.getItem('ces27_hint')){ localStorage.setItem('ces27_hint','1');
     var h=document.createElement('div'); h.className='hint'; h.textContent='Swipe ← → for more exhibits';
     var hero=document.querySelector('.hero'); hero.appendChild(h); setTimeout(function(){h.classList.add('show')},600); setTimeout(function(){h.classList.remove('show')},3600); } }catch(e){}
+})();
+
+(function(){
+  // Exhibit list sheet (opened from the "10 / 15" badge)
+  var exs=document.getElementById('exs'), btn=document.getElementById('exbtn');
+  if(exs&&btn){
+    var panel=exs.querySelector('.panel');
+    function openL(){exs.classList.add('open');document.body.style.overflow='hidden';
+      var cur=exs.querySelector('.cur'); setTimeout(function(){panel.focus(); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:'center'})},30)}
+    function closeL(){exs.classList.remove('open');document.body.style.overflow='';btn.focus()}
+    btn.addEventListener('click',openL);
+    document.getElementById('exclose').addEventListener('click',closeL);
+    exs.addEventListener('click',function(e){if(e.target===exs)closeL()});
+    document.addEventListener('keydown',function(e){if(exs.classList.contains('open')&&e.key==='Escape'){e.preventDefault();closeL()}});
+  }
+  // Home: filter exhibits by maturity
+  var fs=document.querySelectorAll('.filters .chip'); if(!fs.length) return;
+  Array.prototype.forEach.call(fs,function(f){f.addEventListener('click',function(){
+    var k=f.getAttribute('data-f');
+    Array.prototype.forEach.call(fs,function(o){var on=o===f;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});
+    Array.prototype.forEach.call(document.querySelectorAll('.home .item[data-m]'),function(it){it.style.display=(k==='all'||it.getAttribute('data-m')===k)?'':'none'});
+    Array.prototype.forEach.call(document.querySelectorAll('.home .more'),function(g){var vis=Array.prototype.some.call(g.querySelectorAll('.item[data-m]'),function(it){return it.style.display!=='none'});g.style.display=vis?'':'none'});
+  })});
 })();
