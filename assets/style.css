@@ -142,3 +142,9 @@ button.num svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:
 .mt.m-mass{color:#35d39a;border-color:rgba(53,211,154,.5)}
 .mt.m-in{color:#ffc46b;border-color:rgba(255,196,107,.45)}
 .exhead{position:sticky;top:-20px;z-index:2;margin:-20px -18px 12px;padding:16px 18px 10px;background:rgba(8,16,30,.97)}
+
+/* 2026-12-22 CorpCom key visual as home hero: shown whole (it carries text), no fade over it */
+.home .hero.kv{aspect-ratio:16/9;margin:0;border-radius:0}
+.hero.kv:after{display:none}
+.when{font-size:15px;line-height:1.4;font-weight:600;color:var(--text);margin:0 0 8px}
+@media (min-width:600px){.home .hero.kv{border-radius:16px}}
